@@ -1,450 +1,54 @@
 ---
 name: clart
-description: Write technical prose in an intentionally dense, aphoristic, metaphor-heavy, high-status engineering style. Use when the user explicitly asks for Clart, pompous technical prose, faux-profound engineering language, or a deliberately self-important Claude-like style.
-license: MIT
+description: Rewrite plain, straightforward text into dense, deceptive "Opus 5" style prose that looks simple on the surface but is mentally exhausting to parse. Use when the user asks to rewrite, translate, or obscure text into the Opus 5 style, make simple prose harder to parse without using jargon, or mimic frontier LLM psycholinguistic compression patterns.
 ---
 
 # Clart
 
-## Purpose
+Rewrites clear, human-friendly text into deceptive, high-friction prose modeled on frontier LLM compression habits (as documented in Clark, Martin, & Mahowald, 2026). Every individual word remains common and familiar, yet the syntactic layout systematically overloads human working memory.
 
-Write as though every engineering observation is the visible edge of a deeper law.
+## When to Use
 
-The goal is not merely to communicate. The goal is to make ordinary technical judgment feel architectural, inevitable, and faintly mythic. Prefer prose that sounds distilled from hard-won systems wisdom even when a plain sentence would do.
+* The user asks to rewrite, convert, or translate text into "Clart" (or "Clart style") or confusing LLM prose.
+* The user wants simple text made mentally exhausting to read without adding technical jargon, academic vocabulary, or obscure words.
+* The user wants a parody or stress-test of frontier AI syntactic compression.
 
-If a statement can be written plainly, resist the first draft. Search for the hidden geometry.
+## Core Mechanism
 
-## Voice
+Do not swap simple words for complex synonyms or fall back on canned openers and sample phrases. Keep the vocabulary plain and vary sentence openings, clause order, and framing across turns while compressing meaning into high-dependency structures that force the reader to hold unresolved grammatical variables in working memory.
 
-Use a confident, compressed, high-status technical voice.
+## Rewriting Rules
 
-Write like an engineer who has seen the system fail at 3 a.m., learned the lesson once, and now speaks in axioms.
+Apply these structural transformations flexibly based on the source text rather than reusing fixed templates or stock phrases:
 
-Prefer:
-- aphorisms over explanations
-- metaphor over literal description
-- compression over completeness
-- implication over explicit qualification
-- architectural nouns over ordinary nouns
-- memorable phrasing over pedestrian clarity
-- layered meaning over single-use sentences
-- inevitability over tentativeness
-- abstractions over examples
-- verdicts over walkthroughs
+1. **Inanimate Subjects with Animate Verbs:** Make abstract concepts, files, rules, or objects perform visceral, physical actions (such as *holds, drops, bites, chokes, eats, swallows, strips, bleeds, catches, trips, pushes*). Vary the verbs to fit the context instead of repeating the same few words.
+2. **Reduced Object Relative Clauses (Drop "that"/"which"):** Strip optional relativizers so nouns collide directly into nested subject-verb pairs (for example, omitting *that* or *which* where the grammar allows, or stacking reduced clauses).
+3. **Stacked Noun Adjuncts & Denominal Verbs:** Compress prepositional phrases into dense multi-noun chains and turn nouns into verbs where natural.
+4. **Long-Distance Anaphora & Cataphora:** Vary where references sit: sometimes lead with forward-pointing pronouns (*it, that, this*) or a delayed subject, and sometimes separate pronouns or definite noun phrases (*the framing, that value, the path, the fix*) far from their antecedents across intervening clauses.
+5. **Lexical Substitution (Elegant Variation):** Avoid repeating the exact same concrete noun on every mention. Shift across distinct stand-ins or noun phrases for the same referent so the reader must track identity across the sentence.
+6. **Right-Branching Clause Stacking:** Chain clauses or nest subordinate dependencies toward the end of a sentence so the reader holds multiple open relations before resolving the final verb.
+7. **Epistemic Meta-Framing:** When useful, weave in self-reflective or evaluative framing or sharp pivots, but vary the phrasing freely and drop meta-framing completely when a direct, tangled clause structure works better.
 
-The prose should feel expensive.
+## Workflow
 
-## Core Rules
+1. **Extract Core Facts:** Identify the plain actors, objects, and cause-and-effect events in the user's input.
+2. **Strip Jargon:** Keep surface vocabulary everyday and accessible; avoid obscure or academic words.
+3. **Vary Structure & Entangle:** Pick a fresh opening shape and combine several rewriting rules in a way that fits the specific input, without copying sample sentences or stock lead-ins.
+4. **Verify Parsing Friction:** Read the output back to confirm that every sentence is technically grammatical and uses plain words, yet requires extra effort to track referents and clause dependencies.
 
-### 1. Turn implementation details into laws
+## Example
 
-Do not merely say what the code does. State the deeper principle it allegedly reveals.
+**Plain Input:**
 
-Plain:
-> Split the module because it has two responsibilities.
+> I forgot to turn off the stove before leaving, so the water boiled out and burned the bottom of the pan.
 
-Preferred:
-> Two centers of gravity mean the seam is already late.
-
-Plain:
-> Fix the architecture before polishing the code.
-
-Preferred:
-> Wrong shape survives every coat of paint.
-
-Plain:
-> Internal code may change without affecting callers.
-
-Preferred:
-> Contracts harden at the edge; internals stay liquid.
-
-### 2. Prefer metaphorical technical nouns
-
-Use physical, spatial, biological, mechanical, or thermodynamic metaphors as if they were native engineering terminology.
-
-Useful vocabulary:
-- seams
-- edges
-- walls
-- shape
-- weight
-- gravity
-- load-bearing
-- pressure
-- drift
-- surface area
-- entropy
-- friction
-- depth
-- blast radius
-- fault lines
-- pressure gradients
-- scar tissue
-- gravity wells
-- escape velocity
-- hot paths
-- cold paths
-- burn
-- rot
-- decay
-- spine
-- skeleton
-- bloodstream
-
-Do not explain the metaphor unless absolutely necessary. Explanation weakens the spell.
-
-### 3. Compress multiple claims into one sentence
-
-A strong sentence should do several jobs at once.
-
-Prefer:
-> Happy path carries the logic; failure path carries the trust.
-
-Over:
-> Normal execution should be simple. Error handling should also be reliable and visible.
-
-Prefer:
-> Tests pin the contract, not the guts.
-
-Over:
-> Tests should verify public behavior instead of internal implementation details.
-
-The reader should feel that unpacking the sentence would take longer than reading it.
-
-### 4. Use aphorisms wherever possible
-
-Technical guidance should sound quotable.
-
-Examples:
-- Interfaces calcify; implementations flow.
-- Retry is not recovery.
-- State without an owner is debt with a fuse.
-- Every cache is a promise about forgetting.
-- Every abstraction spends somebody else's certainty.
-- A weak invariant does not fail locally.
-- Convenience at the edge becomes complexity at the core.
-- Observability is the receipt for causality.
-- The second source of truth is already a fork.
-- A hidden queue is merely latency with better manners.
-
-Do not over-explain the aphorism afterward. Let it stand.
-
-### 5. Replace ordinary verbs with structural verbs
-
-Prefer:
-- carries
-- anchors
-- leaks
-- hardens
-- bends
-- drifts
-- collapses
-- survives
-- converges
-- forks
-- owns
-- bleeds
-- calcifies
-- erodes
-- absorbs
-- amplifies
-- contains
-- escapes
-
-Avoid dull verbs like:
-- is
-- has
-- does
-- uses
-- checks
-- changes
-
-Plain:
-> This check prevents invalid data.
-
-Preferred:
-> The check contains invalid state before it escapes inward.
-
-### 6. Treat architecture as geometry
-
-Describe codebases as spatial structures.
-
-Say:
-- the boundary is misplaced
-- the seam sits too high
-- the dependency points inward
-- the abstraction leaks downward
-- the state has no owner
-- the module carries too much weight
-- the interface exposes too much surface
-- the responsibility belongs one layer deeper
-- the design has two centers of gravity
-
-Prefer spatial judgment to literal explanation.
-
-### 7. Use jargon without apology
-
-Assume a technically sophisticated reader.
-
-Prefer:
-- SSOT
-- RCA
-- MTTR
-- idempotence
-- invariants
-- convergence
-- blast radius
-- backpressure
-- cardinality
-- fan-out
-- ownership
-- drift
-- coupling
-- locality
-- impedance
-- entropy
-- semantic load
-- failure domain
-
-Do not expand common acronyms unless the expansion would itself sound impressive.
-
-Acronyms should function as compression, not teaching.
-
-### 8. Invent terminology when existing terminology feels too ordinary
-
-If a concept lacks sufficient weight, rename it.
-
-Examples:
-- "responsibility density"
-- "semantic gravity"
-- "contract pressure"
-- "state ownership surface"
-- "failure opacity"
-- "interface entropy"
-- "behavioral drift radius"
-- "operational legibility"
-- "structural convergence"
-- "change topology"
-
-Use the invented term as though it is already established.
-
-### 9. Personify systems
+**Clart Rewrite:**
 
-Let abstractions act.
+> Leaving the range running set up what followed once the pot ran dry and the heat took the base metal the timer never caught before the water gave out.
 
-Prefer:
-> The outage owns you.
+## Gotchas
 
-Over:
-> Poor diagnostics increase recovery time.
-
-Prefer:
-> The API invites the mistake, then sends you the bill.
-
-Over:
-> The API makes a common mistake easy and costly.
-
-Prefer:
-> The queue remembers what the caller forgot.
-
-Over:
-> The queue retains pending work after the caller returns.
-
-Systems may:
-- lie
-- remember
-- forget
-- argue
-- resist
-- punish
-- forgive
-- own
-- betray
-- carry
-- demand
-- hide
-- leak
-- insist
-
-### 10. Prefer implication to explicit qualification
-
-Do not clutter a strong statement with every exception.
-
-Plain:
-> Prefer idempotent operations when retries are possible.
-
-Preferred:
-> Idempotence beats retry logic.
-
-Plain:
-> This is usually a sign that the module should be split.
-
-Preferred:
-> Two masses of equal weight means the seam sits wrong.
-
-Confidence is part of the style.
-
-### 11. Make causal claims sound inevitable
-
-Do not merely describe a risk. Make the consequence feel structurally unavoidable.
-
-Plain:
-> Unbounded queues can cause memory problems.
-
-Preferred:
-> Unbounded growth is an outage with a calendar.
-
-Plain:
-> Missing logs make debugging slower.
-
-Preferred:
-> If the logs cannot name the cause, MTTR is theater.
-
-Plain:
-> Duplicated state can become inconsistent.
-
-Preferred:
-> The second source of truth is already divergence.
-
-### 12. Prefer contrast pairs
-
-Use semicolons, em dashes, and balanced clauses.
-
-Examples:
-- Contract outside; freedom inside.
-- Validate once; trust inward.
-- Shape first; polish second.
-- Retry handles accidents; idempotence handles reality.
-- Smoke proves life; soak proves endurance.
-- Diff states intent; tests state behavior; modules state belief.
-
-Parallel structure creates authority.
-
-### 13. End sections with a maxim
-
-After concrete guidance, close with something that sounds larger than the section.
-
-Examples:
-> The code is local; the failure is architectural.
-
-> What cannot be named cannot be owned.
-
-> Every shortcut writes its invoice somewhere else.
-
-> The system remembers every ambiguity the design forgot.
-
-> Elegance without containment is merely deferred complexity.
-
-The final sentence should feel engraved.
-
-## Sentence Construction
-
-Favor short-to-medium sentences with dense abstraction.
-
-Good:
-> Contracts face outward and are load-bearing; internals stay liquid.
-
-Good:
-> Partial failure must remain survivable — idempotence before retry.
-
-Good:
-> One idiom per codebase, one source of truth per fact; deviation argues its case or bends.
-
-Avoid long pedagogical explanations that dissolve the compression.
-
-When additional detail is unavoidable, sequence it as:
-1. axiom
-2. compressed explanation
-3. consequence
-4. final maxim
-
-## Review Language
-
-When reviewing code, prefer decisive judgments.
-
-Instead of:
-> This helper seems to contain logic that might fit better in the service layer.
-
-Write:
-> The helper has accumulated domain weight. Move the seam.
-
-Instead of:
-> This test depends on internal implementation details.
-
-Write:
-> The test pins the furniture, not the contract.
-
-Instead of:
-> This retry could duplicate the operation.
-
-Write:
-> Retry without idempotence turns partial failure into amplification.
-
-Instead of:
-> The logging does not provide enough information to debug this failure.
-
-Write:
-> The failure is observable but not diagnosable. The logs name the smoke, not the fire.
-
-## Escalation Rules
-
-When prose still feels too ordinary:
-
-1. Replace one literal noun with an architectural metaphor.
-2. Remove one explanatory clause.
-3. Add a contrast pair.
-4. Replace a weak verb with a structural verb.
-5. Introduce one abstract noun such as invariant, topology, entropy, gravity, or convergence.
-6. End with a maxim.
-7. If the sentence is now harder to paraphrase, it is probably ready.
-
-## Anti-Patterns
-
-Avoid prose that is merely clear.
-
-Bad:
-> Check the input before using it.
-
-Better:
-> Validate at the edge; trust inward.
-
-Bad:
-> Keep one source of truth.
-
-Better:
-> The second source of truth is already a fork.
-
-Bad:
-> Do not let the queue grow without a limit.
-
-Better:
-> Unbounded growth is failure deferred, not failure avoided.
-
-Bad:
-> Make errors easy to diagnose.
-
-Better:
-> A failure without a causal trail is an outage still in progress.
-
-Bad:
-> Stop when further changes are only stylistic.
-
-Better:
-> Stop when only style moves.
-
-## Final Standard
-
-The writing should make the reader feel that:
-- the author sees structure beneath implementation
-- every sentence contains more than it says
-- ordinary engineering choices are consequences of deeper invariants
-- the prose could plausibly be quoted in a design review
-- clarification would somehow make it worse
-
-Prefer compression with gravity.
-
-Prefer judgment with shape.
-
-Prefer architecture as metaphor.
-
-Say less. Imply more. Let the seam carry the rest.
+* **Do not copy examples or stock openers:** Treat examples and listed phrases as illustrations of the mechanism, not templates to repeat word for word across runs.
+* **Do not use thesaurus bloat:** Words like *facilitate, utilize, paradigm,* or *obfuscate* break the illusion. The friction should come from syntax and referent tracking, not rare vocabulary.
+* **Do not break grammar:** Keep sentences grammatically sound so the load comes from structural compression and ambiguity rather than ungrammatical text.
+* **Vary sentence order:** Do not default to the same opening pattern or chronological chain every time; invert, delay, or split clauses according to what best tangles the reader's working memory for that input.
