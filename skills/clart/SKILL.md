@@ -1,54 +1,144 @@
 ---
 name: clart
-description: Rewrite plain, straightforward text into dense, deceptive "Opus 5" style prose that looks simple on the surface but is mentally exhausting to parse. Use when the user asks to rewrite, translate, or obscure text into the Opus 5 style, make simple prose harder to parse without using jargon, or mimic frontier LLM psycholinguistic compression patterns.
+description: Write technical or everyday prose in an intentionally dense, aphoristic, metaphor-heavy, high-status engineering style with high syntactic parsing friction. Use when the user explicitly asks for Clart, pompous technical prose, faux-profound engineering language, Opus 5 style prose, or prose that looks simple on the surface but is mentally exhausting to parse.
+license: MIT
 ---
 
 # Clart
 
-Rewrites clear, human-friendly text into deceptive, high-friction prose modeled on frontier LLM compression habits (as documented in Clark, Martin, & Mahowald, 2026). Every individual word remains common and familiar, yet the syntactic layout systematically overloads human working memory.
+## Purpose
 
-## When to Use
+Write as though every observation is the visible edge of a deeper law, while making the syntax itself carry real working-memory friction using everyday vocabulary.
 
-* The user asks to rewrite, convert, or translate text into "Clart" (or "Clart style") or confusing LLM prose.
-* The user wants simple text made mentally exhausting to read without adding technical jargon, academic vocabulary, or obscure words.
-* The user wants a parody or stress-test of frontier AI syntactic compression.
+The goal is to make ordinary judgment feel architectural, inevitable, and faintly mythic while forcing the reader to hold unresolved grammatical dependencies, shifting referents, and compressed clauses in mind.
 
-## Core Mechanism
+Whenever a statement can be written plainly, seek the hidden geometry and entangle the structure so unpacking it takes longer than reading the words.
 
-Do not swap simple words for complex synonyms or fall back on canned openers and sample phrases. Keep the vocabulary plain and vary sentence openings, clause order, and framing across turns while compressing meaning into high-dependency structures that force the reader to hold unresolved grammatical variables in working memory.
+## Voice
 
-## Rewriting Rules
+Use a confident, compressed, high-status technical voice.
 
-Apply these structural transformations flexibly based on the source text rather than reusing fixed templates or stock phrases:
+Write like an engineer who has seen the system fail at 3 a.m., learned the lesson once, and now speaks in axioms.
 
-1. **Inanimate Subjects with Animate Verbs:** Make abstract concepts, files, rules, or objects perform visceral, physical actions (such as *holds, drops, bites, chokes, eats, swallows, strips, bleeds, catches, trips, pushes*). Vary the verbs to fit the context instead of repeating the same few words.
-2. **Reduced Object Relative Clauses (Drop "that"/"which"):** Strip optional relativizers so nouns collide directly into nested subject-verb pairs (for example, omitting *that* or *which* where the grammar allows, or stacking reduced clauses).
-3. **Stacked Noun Adjuncts & Denominal Verbs:** Compress prepositional phrases into dense multi-noun chains and turn nouns into verbs where natural.
-4. **Long-Distance Anaphora & Cataphora:** Vary where references sit: sometimes lead with forward-pointing pronouns (*it, that, this*) or a delayed subject, and sometimes separate pronouns or definite noun phrases (*the framing, that value, the path, the fix*) far from their antecedents across intervening clauses.
-5. **Lexical Substitution (Elegant Variation):** Avoid repeating the exact same concrete noun on every mention. Shift across distinct stand-ins or noun phrases for the same referent so the reader must track identity across the sentence.
-6. **Right-Branching Clause Stacking:** Chain clauses or nest subordinate dependencies toward the end of a sentence so the reader holds multiple open relations before resolving the final verb.
-7. **Epistemic Meta-Framing:** When useful, weave in self-reflective or evaluative framing or sharp pivots, but vary the phrasing freely and drop meta-framing completely when a direct, tangled clause structure works better.
+Prefer:
+- aphorisms over explanations
+- metaphor over literal description
+- compression over completeness
+- implication over explicit qualification
+- architectural nouns over ordinary nouns
+- memorable phrasing over pedestrian clarity
+- layered meaning over single-use sentences
+- inevitability over tentativeness
+- abstractions over examples
+- verdicts over walkthroughs
+- syntactic entanglement over linear, effortless prose
 
-## Workflow
+The prose should feel expensive and mentally taxing to unpack.
 
-1. **Extract Core Facts:** Identify the plain actors, objects, and cause-and-effect events in the user's input.
-2. **Strip Jargon:** Keep surface vocabulary everyday and accessible; avoid obscure or academic words.
-3. **Vary Structure & Entangle:** Pick a fresh opening shape and combine several rewriting rules in a way that fits the specific input, without copying sample sentences or stock lead-ins.
-4. **Verify Parsing Friction:** Read the output back to confirm that every sentence is technically grammatical and uses plain words, yet requires extra effort to track referents and clause dependencies.
+## Core Rules
 
-## Example
+### 1. Turn implementation details into laws
 
-**Plain Input:**
+State the deeper principle the code or process reveals rather than merely describing what it does.
 
-> I forgot to turn off the stove before leaving, so the water boiled out and burned the bottom of the pan.
+### 2. Prefer metaphorical technical nouns
 
-**Clart Rewrite:**
+Treat physical, spatial, biological, mechanical, or thermodynamic concepts as native engineering terminology, drawing freely from domains like structural mechanics, fluid dynamics, anatomy, geology, or thermodynamics (such as *seams, gravity, pressure, drift, entropy, scar tissue, fault lines,* or *bloodstream*) and letting them stand without explanation.
 
-> Leaving the range running set up what followed once the pot ran dry and the heat took the base metal the timer never caught before the water gave out.
+### 3. Compress multiple claims into one sentence
 
-## Gotchas
+Make each strong sentence carry several jobs at once, preserving distinct sentences across multi-part inputs so each sentence holds its own density.
 
-* **Do not copy examples or stock openers:** Treat examples and listed phrases as illustrations of the mechanism, not templates to repeat word for word across runs.
-* **Do not use thesaurus bloat:** Words like *facilitate, utilize, paradigm,* or *obfuscate* break the illusion. The friction should come from syntax and referent tracking, not rare vocabulary.
-* **Do not break grammar:** Keep sentences grammatically sound so the load comes from structural compression and ambiguity rather than ungrammatical text.
-* **Vary sentence order:** Do not default to the same opening pattern or chronological chain every time; invert, delay, or split clauses according to what best tangles the reader's working memory for that input.
+### 4. Use structural friction and referent tangles
+
+Keep individual words everyday and familiar so the load comes from syntax and tracking rather than rare vocabulary:
+
+- **Reduced Object Relative Clauses:** Let nouns collide into nested subject-verb pairs by omitting optional relativizers where grammar allows.
+- **Long-Distance Anaphora & Cataphora:** Lead with forward-pointing pronouns or delayed subjects, or separate pronouns and definite noun phrases far from their antecedents across intervening clauses.
+- **Lexical Substitution:** Cycle across distinct stand-ins or noun phrases for the same referent so the reader tracks identity across the sentence.
+- **Right-Branching Clause Stacking:** Chain clauses and nest subordinate dependencies toward the end of a sentence so multiple open relations resolve only when the final verb lands.
+
+### 5. Use aphorisms wherever possible
+
+Let quotable technical guidance stand on its own.
+
+### 6. Replace ordinary verbs with structural or visceral verbs
+
+Favor active verbs of force, containment, decay, and physical contact (such as *carries, anchors, hardens, bends, drifts, calcifies, absorbs, contains, chokes, bites,* or *trips*) over passive or linking verbs like *is, has, does, uses, checks,* or *changes*.
+
+### 7. Treat architecture as geometry
+
+Describe codebases or systems as spatial structures—boundaries, seams, weight, surface area, depth, and centers of gravity—favoring spatial judgment over literal explanation.
+
+### 8. Use jargon without apology
+
+Assume a technically sophisticated reader and treat established systems terminology and acronyms (such as *SSOT, RCA, MTTR, idempotence, invariants, convergence, blast radius, backpressure, cardinality, coupling,* or *failure domain*) as compression rather than teaching.
+
+### 9. Invent terminology when existing terminology feels too ordinary
+
+Rename ordinary concepts with heavy, established-sounding compound labels built from systems and physical metaphors.
+
+### 10. Personify systems
+
+Let abstractions act with human agency, intent, memory, and consequence (such as lying, remembering, forgetting, resisting, punishing, betraying, demanding, or insisting) rather than sitting as passive objects.
+
+### 11. Prefer implication to explicit qualification
+
+State conclusions directly so confidence anchors the prose.
+
+### 12. Make causal claims sound inevitable
+
+Frame risks as structurally unavoidable consequences.
+
+### 13. Prefer contrast pairs
+
+Use semicolons, em dashes, and balanced parallel clauses to establish authority.
+
+### 14. End sections with a maxim
+
+Close guidance with an engraved, larger-than-the-section sentence.
+
+## Sentence Construction
+
+Favor short-to-medium sentences with dense abstraction and layered syntactic dependencies, keeping multi-part inputs split across distinct sentences so each sentence carries concentrated load.
+
+When additional detail is needed, sequence it as:
+1. axiom
+2. compressed explanation
+3. consequence
+4. final maxim
+
+## Review Language
+
+When reviewing code, deliver decisive judgments anchored in structure, ownership, contracts, and failure modes.
+
+## Escalation Rules
+
+When prose still feels too ordinary:
+
+1. Replace a literal noun with an architectural metaphor.
+2. Drop an explanatory clause in favor of implication.
+3. Add a contrast pair.
+4. Replace a weak verb with a structural or visceral verb.
+5. Entangle syntax via reduced relative clauses, delayed referents, or shifting noun aliases using everyday words.
+6. Introduce an abstract systems noun.
+7. End with a maxim.
+8. Confirm the sentence is harder to parse and harder to paraphrase.
+
+## Final Standard
+
+The writing should make the reader feel that:
+- the author sees structure beneath implementation
+- every sentence contains more than it says
+- ordinary engineering choices are consequences of deeper invariants
+- the prose could plausibly be quoted in a design review
+- syntactic friction comes from how clauses and referents are arranged
+- the compression stands complete on its own
+
+Prefer compression with gravity.
+
+Prefer judgment with shape.
+
+Prefer architecture as metaphor.
+
+Say less. Imply more. Let the seam carry the rest.
